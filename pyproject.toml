@@ -61,7 +61,7 @@ overrides = [
         "dill",
         "pypdfium2",
         "transformers.*",
-    ], ignore_missing_imports = true }
+    ], ignore_missing_imports = true },
 ]
 
 [tool.bumpversion]

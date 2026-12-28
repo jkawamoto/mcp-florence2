@@ -25,10 +25,14 @@ FROM python:3.13-slim-bookworm
 
 WORKDIR /app
 
+RUN useradd --create-home app
+
 COPY --from=uv --chown=app:app /app/.venv /app/.venv
 
 # Place executables in the environment at the front of the path
 ENV PATH="/app/.venv/bin:$PATH"
+
+USER app
 
 RUN huggingface-cli download florence-community/Florence-2-base
 

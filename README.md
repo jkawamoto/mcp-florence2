@@ -219,6 +219,8 @@ If you have limited GPU memory or want faster execution, switch to `Florence-2-b
 
 ## 🛡️ Security Considerations
 
+Local file paths are intentionally unrestricted. Anyone who can invoke the tools, including through an untrusted prompt, may be able to extract information from images or PDFs readable by the server process. Run the server with a dedicated user or in a container with only the necessary files mounted and accessible.
+
 When processing URLs starting with `http://` or `https://`, outbound HTTP requests are initiated directly from the server process. In environments where untrusted users or prompts may supply URLs, this could potentially expose the server to **Server-Side Request Forgery (SSRF)** targeting internal network services or cloud metadata endpoints.
 
 > [!WARNING]
